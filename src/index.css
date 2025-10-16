@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Coffee-themed color palette */
+    --coffee: 25 24% 37%;
+    --mocha: 18 37% 51%;
+    --cream: 35 26% 82%;
+    --latte: 30 33% 96%;
+    --dark: 0 0% 17%;
+    --muted-color: 0 0% 43%;
+    --success: 115 28% 58%;
+    --danger: 4 65% 58%;
+
+    /* Semantic tokens */
+    --background: 30 33% 96%;
+    --foreground: 0 0% 17%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 17%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 17%;
+    --primary: 25 24% 37%;
+    --primary-foreground: 30 33% 96%;
+    --secondary: 35 26% 82%;
+    --secondary-foreground: 0 0% 17%;
+    --accent: 18 37% 51%;
+    --accent-foreground: 30 33% 96%;
+    --destructive: 4 65% 58%;
+    --destructive-foreground: 30 33% 96%;
+    --muted: 35 26% 82%;
+    --muted-foreground: 0 0% 43%;
+    --border: 35 26% 82%;
+    --input: 35 26% 82%;
+    --ring: 25 24% 37%;
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 0 0% 17%;
+    --foreground: 30 33% 96%;
+    --card: 0 0% 20%;
+    --card-foreground: 30 33% 96%;
+    --popover: 0 0% 20%;
+    --popover-foreground: 30 33% 96%;
+    --primary: 18 37% 51%;
+    --primary-foreground: 30 33% 96%;
+    --secondary: 25 24% 37%;
+    --secondary-foreground: 30 33% 96%;
+    --muted: 0 0% 25%;
+    --muted-foreground: 35 26% 82%;
+    --accent: 18 37% 51%;
+    --accent-foreground: 30 33% 96%;
+    --border: 0 0% 25%;
+    --input: 0 0% 25%;
+    --ring: 18 37% 51%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-['Inter',sans-serif];
+  }
+}

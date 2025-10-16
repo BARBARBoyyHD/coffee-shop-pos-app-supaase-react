@@ -42,7 +42,10 @@ export const OrderSummary = ({
         Current Order
       </h3>
 
-      <div className="space-y-3 sm:space-y-4 mb-3 sm:mb-4">
+      <div
+        className="space-y-3 sm:space-y-4 mb-3 sm:mb-4 overflow-y-auto
+             max-h-[70px] sm:max-h-full"
+      >
         {currentOrder.map((item) => (
           <div
             key={item.menuItemId}

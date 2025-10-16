@@ -8,6 +8,11 @@ import { Card } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/config/supabaseClient";
 
+export interface SupabaseUser {
+  id:string,
+  email?:string | null
+}
+
 export default function Login() {
   const [isLogin, setIsLogin] = useState(true);
   const [email, setEmail] = useState("");
@@ -34,9 +39,10 @@ export default function Login() {
         // ✅ Check if email is already registered
         const { data: allUsers, error: listError } =
           await supabase.auth.admin.listUsers();
+          const users: SupabaseUser[] = allUsers?.users || []; 
         if (listError) throw listError;
 
-        const exists = allUsers?.users?.some(
+        const exists = users?.some(
           (u) => u.email?.toLowerCase() === email.toLowerCase()
         );
 

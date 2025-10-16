@@ -7,8 +7,13 @@ import { Trash2, AlertCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useDeleteInventory, useGetInventory } from "@/hooks/use-Inventory";
 import { useState } from "react";
+import { useMenuSearch } from "@/hooks/use-MenuSearch";
+import { Input } from "@/components/ui/input";
+import { useInventorySearch } from "@/hooks/use-InventorySearch";
+
 export default function Inventory() {
   const { data: inventory = [], isLoading } = useGetInventory();
+  const searchTerms = useInventorySearch(inventory);
   const deleteMutation = useDeleteInventory();
   const { toast } = useToast();
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
@@ -30,23 +35,36 @@ export default function Inventory() {
     <div className="min-h-screen bg-background mt-9">
       <Navbar />
       <main className="container mx-auto px-4 py-8">
-        <div className="flex items-center justify-between mb-8">
-          <div>
+        <div className="flex flex-col sm:flex-row justify-between mb-8">
+          <div className="w-full ">
             <h1 className="text-3xl font-bold">Inventory</h1>
             <p className="text-muted-foreground">Manage your stock items</p>
+            <div className="flex mt-2">
+              <Input
+                placeholder="Search by name ..."
+                value={searchTerms.searchTerm}
+                onChange={(e) => searchTerms.setSearchTerm(e.target.value)}
+                className="max-w-sm"
+              />
+            </div>
           </div>
-          <AddItemDialog open={isAddDialogOpen} setOpen={setIsAddDialogOpen} />
+          <div className="items-center flex mt-2 sm:mt-0 justify-end sm:flex">
+            <AddItemDialog
+              open={isAddDialogOpen}
+              setOpen={setIsAddDialogOpen}
+            />
+          </div>
         </div>
 
         {isLoading ? (
           <p className="text-center text-muted-foreground">Loading...</p>
-        ) : inventory.length === 0 ? (
+        ) : searchTerms.filteredData.length === 0 ? (
           <Card className="p-12 text-center text-muted-foreground">
             No inventory items yet. Add your first item.
           </Card>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {inventory.map((item) => (
+            {searchTerms.filteredData.map((item) => (
               <Card key={item.id} className="p-6">
                 <div className="flex items-start justify-between mb-4">
                   <div className="flex-1">

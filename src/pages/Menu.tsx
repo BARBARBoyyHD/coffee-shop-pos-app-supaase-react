@@ -12,7 +12,6 @@ export default function Menu() {
   const { toast } = useToast();
   const { data: menuItems = [], isLoading, isError, error } = useGetMenuList();
   const { handleCheckout } = useCheckout();
-
   const { searchTerm, setSearchTerm, filteredData, categories } =
     useMenuSearch(menuItems);
 
